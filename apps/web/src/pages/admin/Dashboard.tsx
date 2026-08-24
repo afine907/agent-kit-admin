@@ -128,14 +128,14 @@ export default function AdminDashboard() {
                 dataKey="date"
                 tick={{ fontSize: 12 }}
                 tickFormatter={(value) => {
-                  const date = new Date(value);
+                  const date = value instanceof Date ? value : new Date(value);
                   return `${date.getMonth() + 1}/${date.getDate()}`;
                 }}
               />
               <YAxis tick={{ fontSize: 12 }} />
               <Tooltip
                 labelFormatter={(value) => {
-                  const date = new Date(value);
+                  const date = value instanceof Date ? value : new Date(value);
                   return date.toLocaleDateString(locale, {
                     year: 'numeric',
                     month: 'long',
