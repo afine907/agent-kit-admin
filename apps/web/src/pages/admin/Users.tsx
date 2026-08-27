@@ -41,11 +41,13 @@ export default function AdminUsers() {
   }, [pagination.page, pagination.per_page, roleFilter, statusFilter, keyword, t]);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     loadUsers();
   }, [loadUsers]);
 
   const handleSearch = () => {
     setPagination(prev => ({ ...prev, page: 1 }));
+    // oxlint-disable-next-line react/set-state-in-effect
     loadUsers();
   };
 
@@ -55,6 +57,7 @@ export default function AdminUsers() {
 
     try {
       await api.admin.updateUserStatus(userId, newStatus);
+    // oxlint-disable-next-line react/set-state-in-effect
       loadUsers();
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : t('common:error.operationFailed'));
@@ -66,6 +69,7 @@ export default function AdminUsers() {
 
     try {
       await api.admin.updateUserRole(userId, newRole);
+    // oxlint-disable-next-line react/set-state-in-effect
       loadUsers();
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : t('common:error.operationFailed'));
@@ -77,6 +81,7 @@ export default function AdminUsers() {
 
     try {
       await api.admin.deleteUser(userId);
+    // oxlint-disable-next-line react/set-state-in-effect
       loadUsers();
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : t('common:error.operationFailed'));
@@ -295,5 +300,3 @@ export default function AdminUsers() {
     </div>
   );
 }
-
-

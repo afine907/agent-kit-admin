@@ -3,4 +3,6 @@
  * 导出所有公共 API
  */
 
-export { version } from '../package.json';
+import packageJson from '../package.json';
+
+export const version = packageJson.version;

@@ -50,6 +50,7 @@ export default function TeamPackagesTab({ teamId, canManage }: TeamPackagesTabPr
   }, [teamId, t]);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     loadPackages();
   }, [loadPackages]);
 

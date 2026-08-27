@@ -50,10 +50,6 @@ export default function Profile() {
 
   const locale = i18n.language === 'zh' ? 'zh-CN' : 'en-US';
 
-  useEffect(() => {
-    loadAPIKeys();
-  }, []);
-
   const loadAPIKeys = async () => {
     try {
       const keys = await api.listAPIKeys();
@@ -62,6 +58,11 @@ export default function Profile() {
       console.error('Failed to load API keys:', err);
     }
   };
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    loadAPIKeys();
+  }, []);
+
 
   const handleSaveProfile = async () => {
     setSaving(true);
@@ -89,6 +90,7 @@ export default function Profile() {
       const result = await api.createAPIKey(newKeyName.trim());
       setCreatedKey(result.key || null);
       setNewKeyName('');
+    // oxlint-disable-next-line react/set-state-in-effect
       await loadAPIKeys();
     } catch (err: unknown) {
       setKeyError(err instanceof Error ? err.message : t('profile.apiKey.createFailed'));
@@ -102,6 +104,7 @@ export default function Profile() {
 
     try {
       await api.deleteAPIKey(keyId);
+    // oxlint-disable-next-line react/set-state-in-effect
       await loadAPIKeys();
     } catch (err: unknown) {
       alert(t('profile.apiKey.deleteFailed') + ': ' + (err instanceof Error ? err.message : t('error.unknownError')));

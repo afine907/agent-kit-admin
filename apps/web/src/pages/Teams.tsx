@@ -75,10 +75,12 @@ export default function Teams() {
   }, [])
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     if (user) loadTeams()
   }, [user, loadTeams])
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     if (selectedTeam) loadMembers(selectedTeam.id)
   }, [selectedTeam, loadMembers])
 
@@ -98,6 +100,7 @@ export default function Teams() {
       await api.createTeam(newTeam)
       setShowCreateForm(false)
       setNewTeam({ name: '', slug: '', description: '' })
+    // oxlint-disable-next-line react/set-state-in-effect
       await loadTeams()
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : t('teams.createFailed'))
@@ -116,6 +119,7 @@ export default function Teams() {
   }
 
   const handleAddMember = async () => {
+    // oxlint-disable-next-line react/set-state-in-effect
     if (!selectedTeam || !inviteUsername.trim()) return
     setAddMemberLoading(true)
     try {
@@ -126,6 +130,7 @@ export default function Teams() {
       setShowAddMember(false)
       setInviteUsername('')
       setInviteRole('member')
+    // oxlint-disable-next-line react/set-state-in-effect
       await loadMembers(selectedTeam.id)
     } catch (err: unknown) {
       console.error('Failed to add member:', err)

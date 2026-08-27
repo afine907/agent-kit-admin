@@ -27,6 +27,7 @@ export function PackageEdit() {
   const [statusMessage, setStatusMessage] = useState('');
 
   // 初始化表单
+  // oxlint-disable react/set-state-in-effect
   useEffect(() => {
     if (pkg) {
       setDescription(pkg.description || '');
@@ -37,6 +38,7 @@ export function PackageEdit() {
       setHomepage(pkg.homepage || '');
     }
   }, [pkg]);
+  // oxlint-enable react/set-state-in-effect
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

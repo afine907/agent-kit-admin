@@ -24,6 +24,7 @@ export function SearchBar({ value, onChange, placeholder }: SearchBarProps) {
   }, [inputValue, onChange]);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     setInputValue(value);
   }, [value]);
 

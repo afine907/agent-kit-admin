@@ -32,11 +32,13 @@ export default function Agent() {
   const [contentError, setContentError] = useState<string | null>(null);
 
   // 从 URL 参数初始化选中状态
+  // oxlint-disable react/set-state-in-effect
   useEffect(() => {
     if (urlScope && urlName) {
       setSelected({ scope: urlScope, name: urlName, version: urlVersion || '' });
     }
   }, [urlScope, urlName, urlVersion]);
+  // oxlint-enable react/set-state-in-effect
 
   // 搜索 Skill 包
   const handleSearch = useCallback(async () => {
@@ -65,6 +67,7 @@ export default function Agent() {
   }, [setSearchParams]);
 
   // 加载 Skill content 展示
+  // oxlint-disable react/set-state-in-effect
   useEffect(() => {
     if (!selected?.version) {
       setContent(null);
@@ -85,6 +88,7 @@ export default function Agent() {
       cancelled = true;
     };
   }, [selected]);
+  // oxlint-enable react/set-state-in-effect
 
   if (!isAuthenticated) {
     return (

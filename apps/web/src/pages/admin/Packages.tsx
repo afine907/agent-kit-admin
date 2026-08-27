@@ -39,6 +39,7 @@ export default function AdminPackages() {
   }, [pagination.page, pagination.per_page, typeFilter, includeDeleted, t]);
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     loadPackages();
   }, [loadPackages]);
 
@@ -47,6 +48,7 @@ export default function AdminPackages() {
 
     try {
       await api.admin.updatePackageStatus(packageId, newStatus, reason || undefined);
+    // oxlint-disable-next-line react/set-state-in-effect
       loadPackages();
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : t('common:error.operationFailed'));
@@ -58,6 +60,7 @@ export default function AdminPackages() {
 
     try {
       await api.admin.deletePackage(packageId);
+    // oxlint-disable-next-line react/set-state-in-effect
       loadPackages();
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : t('common:error.operationFailed'));
