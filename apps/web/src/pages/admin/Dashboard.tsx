@@ -134,7 +134,7 @@ export default function AdminDashboard() {
               />
               <YAxis tick={{ fontSize: 12 }} />
               <Tooltip
-                labelFormatter={(value) => {
+                labelFormatter={(value: string | number) => {
                   const date = new Date(value);
                   return date.toLocaleDateString(locale, {
                     year: 'numeric',
