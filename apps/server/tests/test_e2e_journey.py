@@ -628,4 +628,3 @@ async def test_team_package_management_journey(
         headers=auth_headers,
     )
     assert resp.status_code == 400
-

@@ -21,9 +21,11 @@ def check_freshness(package, version) -> CheckResult:
     days_since = (now - last_update).days
 
     if days_since > WARN_DAYS:
-        return CheckResult.warn({
-            "last_update_days": days_since,
-            "message": f"{days_since} 天未更新",
-        })
+        return CheckResult.warn(
+            {
+                "last_update_days": days_since,
+                "message": f"{days_since} 天未更新",
+            }
+        )
 
     return CheckResult.pass_({"last_update_days": days_since})

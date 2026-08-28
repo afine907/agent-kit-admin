@@ -25,6 +25,7 @@ async def _ensure_tables():
     """确保数据库表存在（复用 server 的 create_all 逻辑）"""
     from app.database import engine, Base
     from app.models import user, package, version, download, review, team  # noqa: F401
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     logger.info("Database tables verified")

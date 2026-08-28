@@ -42,9 +42,7 @@ def _evaluate_response(response: str) -> bool:
     return True
 
 
-async def _read_sse_stream(
-    client: httpx.AsyncClient, payload: dict, settings
-) -> str:
+async def _read_sse_stream(client: httpx.AsyncClient, payload: dict, settings) -> str:
     """读取 SSE 流并拼接响应文本，带长度上限保护"""
     full_response = ""
     async with client.stream(

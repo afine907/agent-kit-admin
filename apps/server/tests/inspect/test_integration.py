@@ -11,8 +11,7 @@ from app.inspect.inspector import InspectorService
 from app.inspect.events import mark_needs_check
 
 
-async def _create_skill_with_version(db, name="int-test", scope="test",
-                                       manifest=None):
+async def _create_skill_with_version(db, name="int-test", scope="test", manifest=None):
     pkg = Package(
         id=str(uuid.uuid4()),
         name=name,
@@ -28,7 +27,8 @@ async def _create_skill_with_version(db, name="int-test", scope="test",
     ver = Version(
         package_id=str(pkg.id),
         version="1.0.0",
-        manifest=manifest or {
+        manifest=manifest
+        or {
             "name": name,
             "version": "1.0.0",
             "type": "skill",
@@ -47,7 +47,7 @@ async def _create_skill_with_version(db, name="int-test", scope="test",
 _FAKE_OK_BODY = (
     'data: {"choices": [{"delta": {"content": "这是一个测试 Skill，'
     '用于验证检测流程。示例：运行测试。"}}]}\n\n'
-    'data: [DONE]\n\n'
+    "data: [DONE]\n\n"
 )
 
 

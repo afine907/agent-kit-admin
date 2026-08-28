@@ -224,4 +224,3 @@ def test_webhook_signature_verification():
 
     # 错误签名
     assert WebhookService.verify_signature(secret, body, "sha256=wrong") is False
-

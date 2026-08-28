@@ -84,4 +84,3 @@ class TestUsernameAutoNumbering:
             },
         )
         assert response.status_code == 409
-

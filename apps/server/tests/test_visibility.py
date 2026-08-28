@@ -317,4 +317,3 @@ async def test_search_includes_visible_team_packages(client, public_pkg, team_pk
     names = [p["name"] for p in resp.json()["data"]]
     assert "public-pkg" in names
     assert "team-pkg" in names
-

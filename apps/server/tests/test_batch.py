@@ -186,4 +186,3 @@ async def test_batch_deprecate_permission_denied(client, packages, other_user):
     data = resp.json()
     assert len(data["failed"]) == 1
     assert data["failed"][0]["error"] == "Permission denied"
-

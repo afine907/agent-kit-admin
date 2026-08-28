@@ -36,9 +36,7 @@ async def get_health_status(
     db: AsyncSession = Depends(get_db),
 ):
     """获取最新检测结果"""
-    result = await db.execute(
-        select(Package).where(Package.scope == scope, Package.name == name)
-    )
+    result = await db.execute(select(Package).where(Package.scope == scope, Package.name == name))
     package = result.scalar_one_or_none()
     if not package:
         from app.errors import AppError, ErrorCodes

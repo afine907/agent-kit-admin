@@ -178,4 +178,3 @@ async def test_transfer_package_not_found(client, user_a):
         headers=_auth_header(user_a),
     )
     assert resp.status_code == 404
-

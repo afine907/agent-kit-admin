@@ -149,4 +149,3 @@ class TestDevLogin:
         )
         assert me_response.status_code == 200
         assert me_response.json()["role"] == "admin"
-

@@ -1,4 +1,3 @@
-
 from app.inspect.checks.compliance import check_compliance
 
 

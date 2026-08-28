@@ -40,6 +40,7 @@ async def test_agent_health_check_model(db):
     await db.flush()
 
     from sqlalchemy import select
+
     result = await db.execute(select(AgentHealthCheck).where(AgentHealthCheck.id == check.id))
     fetched = result.scalar_one_or_none()
     assert fetched is not None
@@ -66,6 +67,7 @@ async def test_package_health_columns(db):
     await db.flush()
 
     from sqlalchemy import select
+
     result = await db.execute(select(Package).where(Package.id == pkg.id))
     fetched = result.scalar_one_or_none()
     assert fetched.health_status == "degraded"
